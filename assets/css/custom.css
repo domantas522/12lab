@@ -500,3 +500,78 @@ ul.custom-ul li::before {
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
+
+.memory-section { margin-top: 40px; padding: 20px; border-top: 1px solid #e0e0e0; background: #fafafa; border-radius:8px; }
+.memory-section h2 { margin-bottom: 12px; font-size:1.25rem; }
+
+.memory-controls { display:flex; gap:10px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+.memory-wrap { display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap; }
+
+.board {
+  display:grid;
+  gap:12px;
+  width: 100%;
+  max-width: 720px;
+}
+
+.card {
+  perspective: 800px;
+  position: relative;
+  width: 100%;
+  padding-top: 100%; /* square */
+}
+
+.card-inner {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.45s;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  backface-visibility: hidden;
+  font-size: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  user-select: none;
+}
+
+.card-back {
+  background:#2b7cff;
+  color: white;
+  font-weight:700;
+}
+
+.card-front {
+  background: #fff;
+  transform: rotateY(180deg);
+  font-size: 2.2rem;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+  cursor: default;
+}
+
+.card.matched { pointer-events: none; opacity: 0.9; }
+
+.memory-stats { min-width:180px; font-size:0.95rem; }
+.win-message { margin-top:10px; font-weight:700; color:#2e7d32; }
+@media (max-width:800px){
+  .memory-wrap { flex-direction:column; }
+  .memory-stats { min-width: auto; width:100%; }
+}
+#difficulty { padding:6px; }
+#start-game, #reset-game { padding:6px 10px; border-radius:6px; border:1px solid #ccc; background:#fff; cursor:pointer; }
+#start-game:hover, #reset-game:hover { box-shadow:0 1px 4px rgba(0,0,0,0.08); }
+// ...existing code...
+
+.memory-section .memory-stats p { color: #333333 !important; }
+.memory-stats p span { color: #2b7cff; font-weight:700; }

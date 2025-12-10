@@ -1445,6 +1445,37 @@
 
     </section><!-- /Contact Section -->
 
+  <section id="memory-game" class="memory-section">
+    <h2>Mano Žaidimas</h2>
+
+    <div class="memory-controls">
+        <label for="difficulty">Sunkumo lygis:</label>
+        <select id="difficulty">
+            <option value="easy">Lengvas (4×3)</option>
+            <option value="hard">Sunkus (6×4)</option>
+        </select>
+
+        <button id="start-game" type="button">Start</button>
+        <button id="reset-game" type="button">Atnaujinti</button>
+    </div>
+
+    <div class="memory-wrap">
+        <div id="board" class="board" aria-live="polite"></div>
+
+        <aside class="memory-stats">
+            <p>Ėjimų skaičius: <span id="moves-count">0</span></p>
+            <p>Sutapusių porų: <span id="matched-count">0</span></p>
+            <p>Laikas: <span id="timer">00:00</span></p>
+            <p>Geriausi rezultatai:
+              <br>Lengvas: <span id="best-easy">—</span>
+              <br>Sunkus: <span id="best-hard">—</span>
+            </p>
+            <div id="win-message" class="win-message" role="status" aria-live="assertive"></div>
+        </aside>
+
+    </div>
+</section>
+
   </main>
 
   <footer id="footer" class="footer dark-background">
